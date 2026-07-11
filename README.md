@@ -1,6 +1,6 @@
 # 🌦️ Dockerized React Weather App
 
-A production-ready **React Weather Application** containerized using **Docker** and **Docker Compose**, optimized with a **multi-stage Docker build**, served by **Nginx**, and deployed on **AWS EC2**.
+A production-ready **React Weather Application** containerized using **Docker**, optimized with **multi-stage Docker builds**, served using **Nginx**, managed with **Docker Compose**, and deployed on **AWS EC2**.
 
 ---
 
@@ -8,18 +8,18 @@ A production-ready **React Weather Application** containerized using **Docker** 
 
 - 🌍 Search weather by city
 - 🌡️ Real-time weather information
-- 🎨 Responsive and modern UI
+- 🎨 Responsive UI
 - 🐳 Dockerized application
-- 📦 Multi-stage Docker build
-- ⚡ Optimized production image
-- 🌐 Nginx as production web server
-- ☁️ Docker Compose support
-- 🚀 Deployed on AWS EC2
-- 📤 Docker Hub integration
+- 📦 Multi-stage Docker Build
+- ⚡ Optimized Production Image
+- 🌐 Nginx Web Server
+- ☁️ Docker Compose
+- 🚀 AWS EC2 Deployment
+- 📤 Docker Hub Integration
 
 ---
 
-## 🛠️ Tech Stack
+# 🛠 Tech Stack
 
 ### Frontend
 - React
@@ -38,46 +38,48 @@ A production-ready **React Weather Application** containerized using **Docker** 
 # 📂 Project Structure
 
 ```text
-weather-app/
+dockerized-react-weather-app/
 │
-├── public/
-├── src/
-├── Dockerfile
-├── docker-compose.yml
-├── .dockerignore
-├── package.json
-├── package-lock.json
+├── weather-app/
+│   ├── src/
+│   ├── public/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── .dockerignore
+│   ├── package.json
+│   └── screenshots/
+│
 └── README.md
 ```
 
 ---
 
-# 🏗️ Architecture
+# 🏗 Architecture
 
-```
+```text
                 User
                   │
                   ▼
              AWS EC2 Instance
                   │
                   ▼
-        Docker Compose
+          Docker Compose
                   │
                   ▼
-          Nginx Container
+         Nginx Container
                   │
                   ▼
       React Production Build
                   │
                   ▼
-        OpenWeather API
+         OpenWeather API
 ```
 
 ---
 
 # 🐳 Docker Workflow
 
-```
+```text
 React Source Code
         │
         ▼
@@ -101,25 +103,73 @@ React Source Code
 
 ---
 
+# 📸 Screenshots
+
+## Weather Application
+
+![Weather App](weather-app/screenshots/ec2-browser.png)
+
+---
+
+## Docker Images
+
+Shows the optimized production image created using a multi-stage Docker build.
+
+![Docker Images](weather-app/screenshots/docker_images.png)
+
+---
+
+## Running Docker Container
+
+Running the production container.
+
+![Docker Container](weather-app/screenshots/docker_container.png)
+
+---
+
+## Multi-Stage Docker Build
+
+Docker image build process.
+
+![Multi Stage Dockerfile](weather-app/screenshots/multi-stage_dockerfile.png)
+
+---
+
+## Docker Compose
+
+Application managed using Docker Compose.
+
+![Docker Compose](weather-app/screenshots/docker-compose_terminal.png)
+
+---
+
+## AWS EC2 Instance
+
+EC2 instance hosting the application.
+
+![EC2 Instance](weather-app/screenshots/Ec2_instances.png)
+
+---
+
 # 🚀 Run Locally
 
-### Clone Repository
+Clone Repository
 
 ```bash
 git clone https://github.com/Riya-te/dockerized-react-weather-app.git
 ```
 
 ```bash
-cd weather-app
+cd dockerized-react-weather-app/weather-app
 ```
 
-### Install Dependencies
+Install dependencies
 
 ```bash
 npm install
 ```
 
-### Start Development Server
+Run the application
 
 ```bash
 npm start
@@ -127,34 +177,31 @@ npm start
 
 ---
 
-# 🐳 Build Docker Image
+# 🐳 Docker
+
+Build Image
 
 ```bash
 docker build -t weather-app .
 ```
 
----
-
-# ▶️ Run Docker Container
+Run Container
 
 ```bash
-docker run -d \
--p 3000:3000 \
---name weather-app \
-weather-app
+docker run -d -p 3000:3000 --name weather-app weather-app
 ```
 
 ---
 
 # 🐳 Docker Compose
 
-Start Application
+Start
 
 ```bash
 docker compose up -d
 ```
 
-Stop Application
+Stop
 
 ```bash
 docker compose down
@@ -162,92 +209,67 @@ docker compose down
 
 ---
 
-# 🚀 Production Build
+# ☁️ Deploy on AWS EC2
+
+Pull Docker Image
+
+```bash
+docker pull riuu1110/weather-app:latest
+```
+
+Run Container
+
+```bash
+docker run -d \
+--name weather-app \
+-p 80:80 \
+--restart unless-stopped \
+riuu1110/weather-app:latest
+```
+
+---
+
+# 🚀 Production Optimization
 
 This project uses a **multi-stage Docker build**.
 
 ### Builder Stage
 
 - Node.js Alpine
-- Install dependencies
-- Build React application
+- Install Dependencies
+- Build React Application
 
 ### Production Stage
 
 - Nginx Alpine
-- Serve optimized React build
+- Serve Optimized React Build
 
-Benefits:
+### Benefits
 
-- Smaller image size
-- Faster startup
-- Lower memory usage
-- Better security
-
----
-
-# ☁️ Deployment
-
-The application is deployed on **AWS EC2**.
-
-Deployment workflow:
-
-```
-GitHub
-   │
-   ▼
-Docker Build
-   │
-   ▼
-Docker Hub
-   │
-   ▼
-AWS EC2
-   │
-   ▼
-Docker Compose
-   │
-   ▼
-Nginx
-   │
-   ▼
-Weather App
-```
+- Reduced Docker image size
+- Faster deployment
+- Improved security
+- Better performance
 
 ---
 
-# 📸 Screenshots
-
-### Home Page
-
-_Add your screenshot here_
-
----
-
-# 📦 Docker Image
-
-Pull image from Docker Hub
+# 📦 Docker Hub
 
 ```bash
-docker pull <your-dockerhub-username>/weather-app:latest
-```
-
-Run
-
-```bash
-docker run -d -p 80:80 <your-dockerhub-username>/weather-app:latest
+docker pull riuu1110/weather-app:latest
 ```
 
 ---
 
-# 🔧 Future Improvements
+# 🔮 Future Improvements
 
 - GitHub Actions CI/CD
 - Kubernetes Deployment
 - Helm Charts
-- HTTPS with Nginx
+- Nginx Reverse Proxy
+- HTTPS using Let's Encrypt
 - AWS Load Balancer
-- Monitoring with Prometheus & Grafana
+- Prometheus & Grafana Monitoring
 
 ---
 
@@ -257,6 +279,8 @@ docker run -d -p 80:80 <your-dockerhub-username>/weather-app:latest
 
 GitHub: https://github.com/Riya-te
 
+Docker Hub: https://hub.docker.com/u/riuu1110
+
 ---
 
-## ⭐ If you like this project, give it a Star!
+⭐ If you found this project helpful, consider giving it a star!
