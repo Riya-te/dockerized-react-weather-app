@@ -106,7 +106,7 @@ React Source Code
 ### Clone Repository
 
 ```bash
-git clone https://github.com/<your-username>/react-weather-app.git
+git clone https://github.com/Riya-te/dockerized-react-weather-app.git
 ```
 
 ```bash
