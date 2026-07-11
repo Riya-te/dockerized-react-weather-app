@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+ weather-app:
+    build:
+       context: .
+       dockerfile: Dockerfile
+    image: weather-app:latest
+    container_name: weather-app
+    ports:
+       - "3000:3000"
+    env_file:
+        - .env
+    restart: unless-stopped
+    networks:
+      -  weather-app-network
+
+networks:
+  weather-app-network:
+    driver: bridge
+    
+    
+     
